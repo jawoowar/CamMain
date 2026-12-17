@@ -18,7 +18,7 @@ key3 = Button(25, pull_up=True, bounce_time=0.05)
 picam2 = Picamera2()
 
 def CamCreate():
-	config = picam2.create_preview_configuration(main={'format': 'RGB888', 'size': (640, 480)})
+	config = picam2.create_preview_configuration(main={'size': (640, 480), 'format': 'RGB888'})
 
 	picam2.title_fields = ["ExposureTime", "AnalogueGain"]
 	#picam2.configure(config)
