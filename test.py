@@ -68,6 +68,6 @@ def Luminance():
 if __name__ == "__main__":
 	CamCreate()
 	while True:
-		key1.when_pressed = lambda: KeyPressed()
+		key1.when_pressed = lambda: Luminance()
 		key2.when_pressed = lambda: ExposureChange()
 		key3.when_pressed = lambda: IsoChange()
