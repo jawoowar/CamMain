@@ -5,8 +5,9 @@ from gpiozero import Button
 from signal import pause
 
 
-Exposure = 1000
+Exposure = 10000
 iso = 1.0
+Apature = 2.0
 
 key1 = Button(23, pull_up=True, bounce_time=0.05)
 key2 = Button(24, pull_up=True, bounce_time=0.05)
@@ -53,8 +54,7 @@ def IsoChange():
 	print(iso)
 
 def KeyPressed():
-	print("key pressed")
-	TakeImage()
+	picam2.capture_metadata()['lux']
 
 
 if __name__ == "__main__":
