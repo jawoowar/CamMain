@@ -5,7 +5,12 @@ from gpiozero import Button
 from signal import pause
 
 
+Exposure = 1000
+iso = 1.0
+
 key1 = Button(23, pull_up=True, bounce_time=0.05)
+key2 = Button(24, pull_up=True, bounce_time=0.05)
+key3 = Button(25, pull_up=True, bounce_time=0.05)
 
 picam2 = Picamera2()
 
@@ -18,6 +23,8 @@ def CamCreate():
 	picam2.preview_configuration.main.size = (320, 240)
 
 	picam2.configure('preview')
+
+	picam2.set_controls({"AeEnable": False, "AnalogueGain": iso, "ExposureTime": Exposure})
 
 	picam2.start_preview(Preview.QT)
 
@@ -34,7 +41,16 @@ def TakeImage():
 	picam2.stop_preview()
 
 def ExposureChange():
+	global Exposure
+	Exposure += 1000
+	picam2.set_controls({"ExposureTime": Exposure})
+	print(Exposure)
 
+def IsoChange():
+	global iso
+	iso += 1.0
+	picam2.set_controls({"AnalogueGain": iso})
+	print(iso)
 
 def KeyPressed():
 	print("key pressed")
@@ -45,3 +61,5 @@ if __name__ == "__main__":
 	CamCreate()
 	while True:
 		key1.when_pressed = lambda: KeyPressed()
+		key2.when_pressed = lambda: ExposureChange()
+		key3.when_pressed = lambda: IsoChange()
