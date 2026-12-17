@@ -34,7 +34,9 @@ if which == "2":
     ))
     picam2.start()
 
-    frame = picam2.capture_array()   # note: "RGB888" gives BGR byte order in numpy
-    b, g, r = frame[..., 0], frame[..., 1], frame[..., 2]
-    luma = 0.299 * r + 0.587 * g + 0.114 * b
-    print(luma.mean())
+    while True:
+
+        frame = picam2.capture_array()   # note: "RGB888" gives BGR byte order in numpy
+        b, g, r = frame[..., 0], frame[..., 1], frame[..., 2]
+        luma = 0.299 * r + 0.587 * g + 0.114 * b
+        print(luma.mean())
