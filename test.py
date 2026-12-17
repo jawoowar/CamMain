@@ -54,7 +54,7 @@ def IsoChange():
 	print(iso)
 
 def KeyPressed():
-	picam2.capture_metadata()['lux']
+	picam2.capture_metadata()['Lux']
 
 
 if __name__ == "__main__":
