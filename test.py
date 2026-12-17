@@ -16,7 +16,7 @@ key3 = Button(25, pull_up=True, bounce_time=0.05)
 picam2 = Picamera2()
 
 def CamCreate():
-	config = picam2.create_preview_configuration(raw={'format': 'SBGGR10_CSI2P', 'size': (1332, 990)})
+	config = picam2.create_preview_configuration(main={'format': 'RGB888', 'size': (640, 480)})
 
 	picam2.title_fields = ["ExposureTime", "AnalogueGain"]
 	#picam2.configure(config)
@@ -55,6 +55,12 @@ def IsoChange():
 
 def KeyPressed():
 	print(picam2.capture_metadata()['Lux'])
+
+def Luminance():
+	    frame = picam2.capture_array()
+        b, g, r = frame[..., 0], frame[..., 1], frame[..., 2]
+        luma = 0.299 * r + 0.587 * g + 0.114 * b
+        print(luma.mean())
 
 
 if __name__ == "__main__":
