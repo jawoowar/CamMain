@@ -64,10 +64,29 @@ def Luminance():
 	luma = 0.299 * r + 0.587 * g + 0.114 * b
 	print(luma.mean())
 
+def Auto():
+	frame = picam2.capture_array()
+	b, g, r = frame[..., 0], frame[..., 1], frame[..., 2]
+	luma = 0.299 * r + 0.587 * g + 0.114 * b
+
+	while luma.mean() < 127:
+		global Exposure
+		global iso
+		Exposure += 1000
+		iso += 1.0
+		picam2.set_controls({"AnalogueGain": iso})
+		picam2.set_controls({"ExposureTime": Exposure})
+		print("exposure: ", Exposure)
+		print("iso: ", iso)
+		frame = picam2.capture_array()
+		b, g, r = frame[..., 0], frame[..., 1], frame[..., 2]
+		luma = 0.299 * r + 0.587 * g + 0.114 * b
+		print("luminance: ", luma.mean())
+
 
 if __name__ == "__main__":
 	CamCreate()
 	while True:
-		key1.when_pressed = lambda: Luminance()
+		key1.when_pressed = lambda: Auto()
 		key2.when_pressed = lambda: ExposureChange()
 		key3.when_pressed = lambda: IsoChange()
