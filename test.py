@@ -4,6 +4,8 @@ import time
 from gpiozero import Button
 from signal import pause
 
+import numpy as np
+
 
 Exposure = 10000
 iso = 1.0
