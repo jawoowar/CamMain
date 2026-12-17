@@ -59,10 +59,10 @@ def KeyPressed():
 	print(picam2.capture_metadata()['Lux'])
 
 def Luminance():
-	    frame = picam2.capture_array()
-        b, g, r = frame[..., 0], frame[..., 1], frame[..., 2]
-        luma = 0.299 * r + 0.587 * g + 0.114 * b
-        print(luma.mean())
+	frame = picam2.capture_array()
+    b, g, r = frame[..., 0], frame[..., 1], frame[..., 2]
+    luma = 0.299 * r + 0.587 * g + 0.114 * b
+    print(luma.mean())
 
 
 if __name__ == "__main__":
