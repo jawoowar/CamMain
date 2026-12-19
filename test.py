@@ -100,8 +100,6 @@ def Auto():
 
 	if luma.mean() > 127:
 		while luma.mean() > 127:
-			global Exposure
-			global iso
 			if Exposure > ExposureClampLower:
 				Exposure /= stopType
 			if iso > isoClampLower:
