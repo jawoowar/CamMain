@@ -10,14 +10,14 @@ import math
 
 
 Exposure = 10000
-iso = 1.0
+iso = 10.0
 Apature = 2.0
 
 ExposureClampLower = 1000
 ExposureClampUpper = 1000000
 
-isoClampLower = 1.0
-isoClampUpper = 64.0
+isoClampLower = 10.0
+isoClampUpper = 640.0
 
 AperatureClampLower = 1.0
 AperatureClampUpper = 16.0
