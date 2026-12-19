@@ -6,6 +6,8 @@ from signal import pause
 
 import numpy as np
 
+import math
+
 
 Exposure = 10000
 iso = 1.0
@@ -86,6 +88,12 @@ def Auto():
 	while lumaMean < 127:
 		global Exposure
 		global iso
+
+		bestDistance = 127
+		bestLuma = 0
+		bestExposure = 0
+		bestIso = 0
+
 		if (Exposure < ExposureClampUpper) and (luma.mean() < 127):
 			Exposure *= stopType
 		picam2.set_controls({"ExposureTime": Exposure})
@@ -96,6 +104,22 @@ def Auto():
 		lumaMean = luma.mean()
 		print("luminance: ", lumaMean)
 
+		currentDistance = math.dist(lumaMean, 127)
+		if currentDistance < bestDistance:
+			bestDistance = currentDistance
+			bestLuma = lumaMean
+			bestExposure = Exposure
+			bestIso = iso
+		else:
+			Exposure = bestExposure
+			iso = bestIso
+			picam2.set_controls({"ExposureTime": Exposure, "AnalogueGain": iso})
+			print("best exposure: ", Exposure)
+			print("best iso: ", iso)
+			print("best luminance: ", bestLuma)
+			break
+
+
 		if (iso < isoClampUpper) and (lumaMean < 127):
 			iso *= stopType
 		picam2.set_controls({"AnalogueGain": iso})
@@ -105,6 +129,21 @@ def Auto():
 		luma = 0.299 * r + 0.587 * g + 0.114 * b
 		lumaMean = luma.mean()
 		print("luminance: ", lumaMean)
+
+		currentDistance = math.dist(lumaMean, 127)
+		if currentDistance < bestDistance:
+			bestDistance = currentDistance
+			bestLuma = lumaMean
+			bestExposure = Exposure
+			bestIso = iso
+		else:
+			Exposure = bestExposure
+			iso = bestIso
+			picam2.set_controls({"ExposureTime": Exposure, "AnalogueGain": iso})
+			print("best exposure: ", Exposure)
+			print("best iso: ", iso)
+			print("best luminance: ", bestLuma)
+			break
 
 	if lumaMean > 127:
 		while lumaMean > 127:
