@@ -11,6 +11,19 @@ Exposure = 10000
 iso = 1.0
 Apature = 2.0
 
+ExposureClampLower = 1000
+ExposureClampUpper = 1000000
+
+isoClampLower = 1.0
+isoClampUpper = 16.0
+
+AperatureClampLower = 1.0
+AperatureClampUpper = 16.0
+
+stopType = 2
+
+
+
 key1 = Button(23, pull_up=True, bounce_time=0.05)
 key2 = Button(24, pull_up=True, bounce_time=0.05)
 key3 = Button(25, pull_up=True, bounce_time=0.05)
@@ -72,8 +85,10 @@ def Auto():
 	while luma.mean() < 127:
 		global Exposure
 		global iso
-		Exposure += 1000
-		iso += 1.0
+		if Exposure < ExposureClampUpper:
+			Exposure *= stopType
+		if iso < isoClampUpper:
+			iso *= stopType
 		picam2.set_controls({"AnalogueGain": iso})
 		picam2.set_controls({"ExposureTime": Exposure})
 		print("exposure: ", Exposure)
