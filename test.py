@@ -15,7 +15,7 @@ ExposureClampLower = 1000
 ExposureClampUpper = 1000000
 
 isoClampLower = 1.0
-isoClampUpper = 16.0
+isoClampUpper = 64.0
 
 AperatureClampLower = 1.0
 AperatureClampUpper = 16.0
