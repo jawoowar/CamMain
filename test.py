@@ -22,7 +22,7 @@ isoClampUpper = 64.0
 AperatureClampLower = 1.0
 AperatureClampUpper = 16.0
 
-stopType = 3
+stopType = 2
 
 
 
