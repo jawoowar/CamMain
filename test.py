@@ -119,7 +119,6 @@ def Auto():
 			print("best luminance: ", bestLuma)
 			break
 
-"""
 		if (iso < isoClampUpper) and (lumaMean < 127):
 			iso *= stopType
 		picam2.set_controls({"AnalogueGain": iso})
@@ -144,7 +143,7 @@ def Auto():
 			print("best iso: ", iso)
 			print("best luminance: ", bestLuma)
 			break
-"""
+
 
 """
 	if lumaMean > 127:
