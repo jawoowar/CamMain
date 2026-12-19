@@ -87,31 +87,21 @@ def Auto():
 		global iso
 		if Exposure < ExposureClampUpper:
 			Exposure *= stopType
-		if iso < isoClampUpper:
-			iso *= stopType
-		picam2.set_controls({"AnalogueGain": iso})
 		picam2.set_controls({"ExposureTime": Exposure})
 		print("exposure: ", Exposure)
-		print("iso: ", iso)
 		frame = picam2.capture_array()
 		b, g, r = frame[..., 0], frame[..., 1], frame[..., 2]
 		luma = 0.299 * r + 0.587 * g + 0.114 * b
 		print("luminance: ", luma.mean())
 
-	if luma.mean() > 127:
-		while luma.mean() > 127:
-			if Exposure > ExposureClampLower:
-				Exposure /= stopType
-			if iso > isoClampLower:
-				iso /= stopType
-			picam2.set_controls({"AnalogueGain": iso})
-			picam2.set_controls({"ExposureTime": Exposure})
-			print("exposure: ", Exposure)
-			print("iso: ", iso)
-			frame = picam2.capture_array()
-			b, g, r = frame[..., 0], frame[..., 1], frame[..., 2]
-			luma = 0.299 * r + 0.587 * g + 0.114 * b
-			print("luminance: ", luma.mean())
+		if iso < isoClampUpper:
+			iso *= stopType
+		picam2.set_controls({"AnalogueGain": iso})
+		print("iso: ", iso)
+		frame = picam2.capture_array()
+		b, g, r = frame[..., 0], frame[..., 1], frame[..., 2]
+		luma = 0.299 * r + 0.587 * g + 0.114 * b
+		print("luminance: ", luma.mean())
 
 
 if __name__ == "__main__":
