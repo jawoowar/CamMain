@@ -105,8 +105,6 @@ def Auto():
 
 	if luma.mean() > 127:
 		while luma.mean() > 127:
-			global Exposure
-			global iso
 			if Exposure > ExposureClampLower:
 				Exposure /= stopType
 			picam2.set_controls({"ExposureTime": Exposure})
