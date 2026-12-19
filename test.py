@@ -119,7 +119,7 @@ def Auto():
 			print("best luminance: ", bestLuma)
 			break
 
-
+"""
 		if (iso < isoClampUpper) and (lumaMean < 127):
 			iso *= stopType
 		picam2.set_controls({"AnalogueGain": iso})
@@ -144,7 +144,9 @@ def Auto():
 			print("best iso: ", iso)
 			print("best luminance: ", bestLuma)
 			break
+"""
 
+"""
 	if lumaMean > 127:
 		while lumaMean > 127:
 			if (Exposure > ExposureClampLower) and (lumaMean > 127):
@@ -166,7 +168,7 @@ def Auto():
 			luma = 0.299 * r + 0.587 * g + 0.114 * b
 			lumaMean = luma.mean()
 			print("luminance: ", lumaMean)
-
+"""
 
 if __name__ == "__main__":
 	CamCreate()
