@@ -104,7 +104,7 @@ def Auto():
 		lumaMean = luma.mean()
 		print("luminance: ", lumaMean)
 
-		currentDistance = math.dist(lumaMean, 127)
+		currentDistance = math.dist([lumaMean], [127])
 		if currentDistance < bestDistance:
 			bestDistance = currentDistance
 			bestLuma = lumaMean
@@ -130,7 +130,7 @@ def Auto():
 		lumaMean = luma.mean()
 		print("luminance: ", lumaMean)
 
-		currentDistance = math.dist(lumaMean, 127)
+		currentDistance = math.dist([lumaMean], [127])
 		if currentDistance < bestDistance:
 			bestDistance = currentDistance
 			bestLuma = lumaMean
