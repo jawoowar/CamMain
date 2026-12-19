@@ -145,30 +145,6 @@ def Auto():
 			break
 
 
-"""
-	if lumaMean > 127:
-		while lumaMean > 127:
-			if (Exposure > ExposureClampLower) and (lumaMean > 127):
-				Exposure = round(Exposure / stopType)
-			picam2.set_controls({"ExposureTime": Exposure})
-			print("exposure: ", Exposure)
-			frame = picam2.capture_array()
-			b, g, r = frame[..., 0], frame[..., 1], frame[..., 2]
-			luma = 0.299 * r + 0.587 * g + 0.114 * b
-			lumaMean = luma.mean()
-			print("luminance: ", lumaMean)
-
-			if (iso > isoClampLower) and (lumaMean > 127):
-				iso = round(iso / stopType)
-			picam2.set_controls({"AnalogueGain": iso})
-			print("iso: ", iso)
-			frame = picam2.capture_array()
-			b, g, r = frame[..., 0], frame[..., 1], frame[..., 2]
-			luma = 0.299 * r + 0.587 * g + 0.114 * b
-			lumaMean = luma.mean()
-			print("luminance: ", lumaMean)
-"""
-
 if __name__ == "__main__":
 	CamCreate()
 	while True:
